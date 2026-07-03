@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Production SaaS</title>
+    <!-- Relative paths to work both locally and via server -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-container">
+            <div class="logo"><i class="fa-solid fa-video"></i></div>
+            <h1>AI Video Generator</h1>
+        </div>
+        <div class="header-controls">
+            <div class="api-health" id="apiHealthIndicator">
+                <span class="status-dot checking"></span> API Status: Checking...
+            </div>
+            <button id="darkModeToggle" class="btn btn-icon" title="Toggle Dark Mode">
+                <i id="moonIcon" class="fa-solid fa-moon"></i>
+                <i id="sunIcon" class="fa-solid fa-sun" style="display:none;"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Settings Panel -->
+        <aside class="settings-panel card">
+            <h2><i class="fa-solid fa-sliders"></i> Settings</h2>
+            
+            <div class="form-group">
+                <label for="primaryApiKey"><i class="fa-solid fa-key"></i> Primary API Key (Vertex AI/Runway)</label>
+                <input type="password" id="primaryApiKey" placeholder="Enter Primary API Key">
+            </div>
+            <div class="form-group">
+                <label for="backupApiKey"><i class="fa-solid fa-shield-halved"></i> Backup API Key (Veo/Failover)</label>
+                <input type="password" id="backupApiKey" placeholder="Enter Backup API Key">
+                <small class="helper-text">Used automatically if the primary API fails.</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="languageSelect"><i class="fa-solid fa-language"></i> Output Language</label>
+                <select id="languageSelect">
+                    <option value="English">English</option>
+                    <option value="Urdu">Urdu</option>
+                </select>
+            </div>
+
+            <hr class="divider">
+
+            <h3><i class="fa-brands fa-google"></i> Integrations</h3>
+            <p class="small-text">Link your account for auto-publishing.</p>
+            <a href="/auth/google/login" class="btn btn-google">
+                <i class="fa-brands fa-google" style="color: #4285F4; margin-right: 8px;"></i>
+                Connect Google Account
+            </a>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="uploadDrive">
+                <label for="uploadDrive"><i class="fa-brands fa-google-drive" style="color: #34A853;"></i> Auto-upload to Drive</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="publishYoutube">
+                <label for="publishYoutube"><i class="fa-brands fa-youtube" style="color: #EA4335;"></i> Auto-publish to YouTube</label>
+            </div>
+        </aside>
+
+        <!-- Generation Panel -->
+        <section class="generation-panel card">
+            <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Video</h2>
+            <div class="form-group">
+                <label for="topicInput">Scientific Topic</label>
+                <textarea id="topicInput" placeholder="e.g., Explain Quantum Entanglement using simple visual metaphors..."></textarea>
+            </div>
+            
+            <button id="generateBtn" class="btn btn-primary btn-large">
+                <span class="btn-text"><i class="fa-solid fa-bolt"></i> Generate Video</span>
+                <span class="loader" style="display:none;"></span>
+            </button>
+
+            <!-- Results Section -->
+            <div id="resultsArea" class="results-area" style="display: none;">
+                <div class="result-header">
+                    <h3><i class="fa-solid fa-check-circle" style="color: var(--success-color);"></i> Generation Complete!</h3>
+                    <span id="usedApiBadge" class="badge">Used: Primary API</span>
+                </div>
+                
+                <div class="video-placeholder">
+                    <i class="fa-solid fa-circle-play play-icon"></i>
+                    <p style="color: white; font-weight: 500; z-index: 1;">Video Rendered Successfully</p>
+                    <a id="downloadLink" href="#" class="btn btn-secondary" style="z-index: 1;" target="_blank"><i class="fa-solid fa-download"></i> Download Video</a>
+                </div>
+
+                <div class="integration-status">
+                    <h4><i class="fa-solid fa-cloud-arrow-up"></i> Integration Status</h4>
+                    <ul id="integrationList">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                
+                <div class="storyboard-preview">
+                    <h4><i class="fa-solid fa-list-ol"></i> Generated Storyboard (JSON)</h4>
+                    <pre id="storyboardCode"></pre>
+                </div>
+            </div>
+            
+            <!-- Error Banner -->
+            <div id="errorBanner" class="error-banner" style="display: none;">
+                <p id="errorMessage"><i class="fa-solid fa-circle-exclamation"></i> An error occurred.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="../static/js/app.js"></script>
+</body>
+</html>
